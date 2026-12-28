@@ -1,6 +1,6 @@
 // The four letters of Psst, as they behave in the app: one wears the spy's hat and the others
 // watch it. They look at your pointer when it moves, and tapping a letter moves the hat there.
-// The drawing in index.html is complete without this script.
+// The drawing in apps.html is complete without this script.
 const scene = document.querySelector('.letters');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 

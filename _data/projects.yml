@@ -1,0 +1,6 @@
+- { repo: HDLC, name: HDLC controller, icon: shield-check, tone: mint, lang: SystemVerilog, post: /posts/checking-an-hdlc-controller/, text: "Sends and receives framed serial data. The testbench checks it with 19 assertions and full functional coverage." }
+- { repo: DDS1, name: RSA in hardware, icon: lock-key, tone: amber, lang: VHDL, text: "RSA encryption and decryption as a hardware design. A term project at NTNU." }
+- { repo: TFE4580_Tx_Ultrasound_Pulser, name: Ultrasound pulser, icon: broadcast, tone: sky, lang: Python, post: /posts/aiming-a-beam/, text: "Models of beam patterns and sound absorption in seawater, from my specialisation project." }
+- { repo: Embedded-and-Industrial-Computer-Systems-Design-TTK4155, name: Embedded systems lab, icon: circuitry, tone: coral, lang: C, text: "Microcontroller drivers for CAN, SPI, external memory, an OLED display and a joystick." }
+- { repo: nvim, name: MiladChad, icon: terminal-window, tone: lilac, lang: Lua, post: /posts/vhdl-in-neovim/, text: "My Neovim setup for writing, checking and simulating VHDL." }
+- { repo: Sony-WH-1000XM6-Firmware-Downgrade, name: Headphone firmware downgrade, icon: headphones, tone: coral, lang: TypeScript, post: /posts/older-headphone-firmware/, text: "A guide and scripts for taking Sony WH-1000XM6 headphones from 3.1.5 back to 3.0.0." }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <meta name="theme-color" content="#14111d">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+  {% if page.figures or layout.figures %}<script src="/assets/figures.js" type="module"></script>{% endif %}
+  {% if page.letters %}<script src="/assets/letters.js" type="module"></script>{% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24h9.500L18 8h11"/></svg>
+      Rising Edge
+    </a>
+    <nav aria-label="Main">
+      <a href="/"{% if page.url == '/' or page.collection == 'posts' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="/projects/"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="/apps/"{% if page.url == '/apps/' %} aria-current="page"{% endif %}>Apps</a>
+      <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+    <div class="social">
+      <a href="{{ site.github_url }}" aria-label="GitHub" title="GitHub">{% include icons/github-logo.svg %}</a>
+      <a href="{{ site.linkedin_url }}" aria-label="LinkedIn" title="LinkedIn">{% include icons/linkedin-logo.svg %}</a>
+      <a href="/feed.xml" aria-label="RSS feed" title="RSS feed">{% include icons/rss.svg %}</a>
+    </div>
+  </header>
+
+  <main id="main">
+{{ content }}
+  </main>
+
+  <footer class="wrap end">
+    <span>Written by Milad Hussaini in Oslo</span>
+    <span class="end-links"><a href="{{ site.github_url }}">GitHub</a> <a href="{{ site.linkedin_url }}">LinkedIn</a> <a href="/feed.xml">RSS</a></span>
+  </footer>
+</body>
+</html>

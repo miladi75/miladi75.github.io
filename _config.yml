@@ -1,0 +1,18 @@
+title: Rising Edge
+tagline: Notes on FPGAs, embedded systems and things I build
+description: Milad Hussaini writes about FPGA design, verification, embedded systems and the things built in spare time.
+url: https://miladi75.github.io
+author:
+  name: Milad Hussaini
+github_url: https://github.com/miladi75
+linkedin_url: https://www.linkedin.com/in/milad-hussaini-pi73
+lang: en
+permalink: /posts/:title/
+timezone: Europe/Oslo
+plugins: [jekyll-feed, jekyll-sitemap, jekyll-seo-tag]
+exclude: [README.md]
+defaults:
+  - scope: { path: "" }
+    values: { image: /images/share.png }
+  - scope: { path: "", type: posts }
+    values: { layout: post }

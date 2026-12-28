@@ -1,205 +1,42 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Milad Hussaini, FPGA and embedded systems engineer</title>
-  <meta name="description" content="Milad Hussaini designs and verifies FPGA logic in VHDL and SystemVerilog, and builds embedded systems. Based in Oslo.">
-  <link rel="canonical" href="https://miladi75.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://miladi75.github.io/">
-  <meta property="og:title" content="Milad Hussaini, FPGA and embedded systems engineer">
-  <meta property="og:description" content="RTL design and verification in VHDL and SystemVerilog, embedded systems, and a few Android apps.">
-  <meta property="og:image" content="https://miladi75.github.io/images/share.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2b1149">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="figures.js" type="module"></script>
-  <script src="letters.js" type="module"></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+---
+layout: default
+figures: true
+---
+<section class="wrap hello">
+  <h1>Rising Edge</h1>
+  <p>Notes on FPGAs, embedded systems and things I build. By <a href="/about/">Milad</a>.</p>
+</section>
 
-  <div class="open">
-    <header class="wrap top">
-      <a href="./"><strong>Milad Hussaini</strong></a>
-      <nav aria-label="Main">
-        <ul>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#code">Code</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#apps">Apps</a></li>
-          <li><a href="https://github.com/miladi75">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/milad-hussaini-pi73">LinkedIn</a></li>
-        </ul>
-      </nav>
-    </header>
+{% assign first = site.posts.first %}
+<article class="first tone-{{ first.tone }}">
+  {% if first.figure %}{% include figures/{{ first.figure }}.html %}{% endif %}
+  <div class="wrap first-words">
+    <div>
+      {% include topic.html post=first %}
+      <h2><a href="{{ first.url }}">{{ first.title }}</a></h2>
+    </div>
+    <p>{{ first.description }}</p>
   </div>
+</article>
 
-  <main id="main">
-  <section class="open">
-    <div class="wrap intro">
-      <h1>FPGA and embedded systems engineer</h1>
-      <div class="intro-row">
-        <p>I'm Milad. I design and verify RTL in VHDL and SystemVerilog, and work on FPGAs for live video at Appear in Oslo.</p>
-        <div class="links">
-          <a class="button gold" href="https://www.linkedin.com/in/milad-hussaini-pi73">Connect on LinkedIn</a>
-          <a href="https://github.com/miladi75">GitHub</a>
-        </div>
-      </div>
-    </div>
+<section class="wrap" aria-label="More posts">
+  <div class="grid">
+    {% for post in site.posts offset: 1 %}
+    <article class="card tone-{{ post.tone }}">
+      <div class="cover">{% include covers/{{ post.cover }}.svg %}</div>
+      {% include topic.html post=post %}
+      <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+      <p>{{ post.description }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-    <figure class="scope">
-      <div class="scope-screen">
-        <ul aria-hidden="true"><li>clk</li><li>valid</li><li>ready</li><li>data</li></ul>
-        <svg class="wave" role="img" aria-label="Timing diagram with four signals: clk, valid, ready and data. Data moves only in cycles where valid and ready are both high."><g class="moving"><path class="clk" d="M-56 34H-56V10H-24V34H8V10H40V34H72V10H104V34H136V10H168V34H200V10H232V34H264V10H296V34H328V10H360V34H392V10H424V34H456V10H488V34H520V10H552V34H584V10H616V34H648V10H680V34H712V10H744V34H776V10H808V34H840V10H872V34H904V10H936V34H968V10H1000V34H1032V10H1064V34H1096V10H1128V34H1160V10H1192V34H1224V10H1256V34H1288V10H1320V34H1352V10H1384V34H1416"></path><g transform="translate(0 46)"><path class="sig" d="M-56 10H72L76 34H136L140 10H328L332 34H392L396 10H904L908 34H968L972 10H1032L1036 34H1160L1164 10H1416"></path></g><g transform="translate(0 92)"><path class="sig" d="M-56 10H520L524 34H712L716 10H1352L1356 34H1416"></path></g><g transform="translate(0 138)"><path class="idle" d="M76 22H136M332 22H392M908 22H968M1036 22H1096M1100 22H1160"></path><path class="moved" d="M-55 22L-49 10H3L9 22L3 34H-49Z"></path><path class="moved" d="M9 22L15 10H67L73 22L67 34H15Z"></path><path class="moved" d="M137 22L143 10H195L201 22L195 34H143Z"></path><path class="moved" d="M201 22L207 10H259L265 22L259 34H207Z"></path><path class="moved" d="M265 22L271 10H323L329 22L323 34H271Z"></path><path class="moved" d="M393 22L399 10H451L457 22L451 34H399Z"></path><path class="moved" d="M457 22L463 10H515L521 22L515 34H463Z"></path><path class="waiting" d="M521 22L527 10H771L777 22L771 34H527Z"></path><path class="moved" d="M713 22L719 10H771L777 22L771 34H719Z"></path><path class="moved" d="M777 22L783 10H835L841 22L835 34H783Z"></path><path class="moved" d="M841 22L847 10H899L905 22L899 34H847Z"></path><path class="moved" d="M969 22L975 10H1027L1033 22L1027 34H975Z"></path><path class="moved" d="M1161 22L1167 10H1219L1225 22L1219 34H1167Z"></path><path class="moved" d="M1225 22L1231 10H1283L1289 22L1283 34H1231Z"></path><path class="moved" d="M1289 22L1295 10H1347L1353 22L1347 34H1295Z"></path><path class="waiting" d="M1353 22L1359 10H1411L1417 22L1411 34H1359Z"></path><text class="on" x="-23" y="27">3F</text><text class="on" x="41" y="27">58</text><text class="on" x="169" y="27">D5</text><text class="on" x="233" y="27">46</text><text class="on" x="297" y="27">7B</text><text class="on" x="425" y="27">84</text><text class="on" x="489" y="27">B1</text><text class="" x="617" y="27">92</text><text class="on" x="745" y="27">92</text><text class="on" x="809" y="27">F7</text><text class="on" x="873" y="27">F0</text><text class="on" x="1001" y="27">CD</text><text class="on" x="1193" y="27">1E</text><text class="on" x="1257" y="27">B3</text><text class="on" x="1321" y="27">9C</text><text class="" x="1385" y="27">29</text></g></g></svg>
-      </div>
-      <figcaption class="wrap scope-foot">
-        <p>A valid/ready handshake. A word moves, shown in solid gold, only when both signals are high. Until then it has to wait.</p>
-        <div class="scope-controls" hidden>
-          <button class="button gold" type="button" id="stall">Stall the receiver</button>
-          <button class="button line" type="button" id="play">Stop the clock</button>
-        </div>
-      </figcaption>
-    </figure>
-  </section>
-
-    <section class="wrap skills" id="work">
-      <h2>From the first line of RTL to a working board</h2>
-      <div class="three">
-        <div>
-          <h3>RTL design</h3>
-          <p>Pipelines that encode, decode and transcode live H.264 and HEVC video. Every frame has a deadline, so throughput and latency come first.</p>
-          <p class="with">VHDL, SystemVerilog, Quartus</p>
-        </div>
-        <div>
-          <h3>Verification</h3>
-          <p>Testbenches and assertions that find the bug in simulation, while it is still cheap to fix.</p>
-          <p class="with">SystemVerilog assertions, ModelSim, <span class="nowrap">Riviera-PRO</span></p>
-        </div>
-        <div>
-          <h3>Embedded systems</h3>
-          <p>Firmware that reads sensors in real time, and the circuit boards it runs on. For a hyperloop pod, that meant boards for 28 sensors.</p>
-          <p class="with">C, C++, Altium Designer</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="array">
-      <div class="wrap">
-        <div>
-          <h2>Steering a beam with nothing but timing</h2>
-          <p>My master's thesis was a multi-channel ultrasound pulser with beamforming in an FPGA, made with the sonar company Norbit Subsea. Fire each element slightly after the one beside it and the beam turns, with no moving parts.</p>
-          <div class="steer" hidden>
-            <label for="angle">Steer the beam</label>
-            <input id="angle" type="range" min="-40" max="40" step="1" value="24">
-            <output id="delay" for="angle"></output>
-          </div>
-        </div>
-        <svg class="beam" viewBox="0 0 600 480" role="img" aria-label="Twelve elements in a row. Each sends out circular waves, which line up into straight fronts travelling at an angle."><path class="arcs" d="M128.0 330.5A50.0 50.0 0 0 1 176.5 352.0M159.7 342.6A37.8 37.8 0 0 1 196.3 358.9M191.4 354.7A25.6 25.6 0 0 1 216.2 365.7M223.1 366.7A13.4 13.4 0 0 1 236.1 372.5M254.8 378.8A1.2 1.2 0 0 1 256.0 379.3M119.7 271.1A110.0 110.0 0 0 1 226.2 318.5M151.4 283.2A97.8 97.8 0 0 1 246.1 325.3M183.1 295.2A85.6 85.6 0 0 1 266.0 332.1M214.8 307.3A73.4 73.4 0 0 1 285.8 339.0M246.5 319.4A61.2 61.2 0 0 1 305.7 345.8M278.2 331.5A49.0 49.0 0 0 1 325.6 352.6M309.9 343.6A36.8 36.8 0 0 1 345.5 359.4M341.6 355.7A24.6 24.6 0 0 1 365.4 366.3M373.3 367.7A12.4 12.4 0 0 1 385.3 373.1M405.0 379.8A0.2 0.2 0 0 1 405.2 379.9M111.3 211.7A170.0 170.0 0 0 1 275.9 284.9M143.0 223.7A157.8 157.8 0 0 1 295.8 291.8M174.7 235.8A145.6 145.6 0 0 1 315.7 298.6M206.4 247.9A133.4 133.4 0 0 1 335.6 305.4M238.1 260.0A121.2 121.2 0 0 1 355.5 312.2M269.8 272.1A109.0 109.0 0 0 1 375.4 319.1M301.5 284.2A96.8 96.8 0 0 1 395.2 325.9M333.2 296.2A84.6 84.6 0 0 1 415.1 332.7M364.9 308.3A72.4 72.4 0 0 1 435.0 339.5M396.6 320.4A60.2 60.2 0 0 1 454.9 346.3M428.3 332.5A48.0 48.0 0 0 1 474.8 353.2M460.0 344.6A35.8 35.8 0 0 1 494.7 360.0M103.0 152.2A230.0 230.0 0 0 1 325.7 251.4M134.7 164.3A217.8 217.8 0 0 1 345.6 258.2M166.4 176.4A205.6 205.6 0 0 1 365.4 265.0M198.1 188.5A193.4 193.4 0 0 1 385.3 271.9M229.8 200.6A181.2 181.2 0 0 1 405.2 278.7M261.5 212.7A169.0 169.0 0 0 1 425.1 285.5M293.2 224.7A156.8 156.8 0 0 1 445.0 292.3M324.9 236.8A144.6 144.6 0 0 1 464.9 299.1M356.6 248.9A132.4 132.4 0 0 1 484.8 306.0M388.3 261.0A120.2 120.2 0 0 1 504.6 312.8M420.0 273.1A108.0 108.0 0 0 1 524.5 319.6M451.7 285.2A95.8 95.8 0 0 1 544.4 326.4M94.6 92.8A290.0 290.0 0 0 1 375.4 217.8M126.3 104.9A277.8 277.8 0 0 1 395.3 224.7M158.0 117.0A265.6 265.6 0 0 1 415.2 231.5M189.7 129.1A253.4 253.4 0 0 1 435.1 238.3M221.4 141.2A241.2 241.2 0 0 1 455.0 245.1M253.1 153.2A229.0 229.0 0 0 1 474.8 252.0M284.8 165.3A216.8 216.8 0 0 1 494.7 258.8M316.5 177.4A204.6 204.6 0 0 1 514.6 265.6M348.2 189.5A192.4 192.4 0 0 1 534.5 272.4M379.9 201.6A180.2 180.2 0 0 1 554.4 279.2M411.6 213.7A168.0 168.0 0 0 1 574.3 286.1M443.3 225.7A155.8 155.8 0 0 1 594.1 292.9M86.3 33.4A350.0 350.0 0 0 1 425.2 184.3M118.0 45.5A337.8 337.8 0 0 1 445.0 191.1M149.7 57.6A325.6 325.6 0 0 1 464.9 197.9M181.4 69.7A313.4 313.4 0 0 1 484.8 204.8M213.1 81.7A301.2 301.2 0 0 1 504.7 211.6M244.8 93.8A289.0 289.0 0 0 1 524.6 218.4M276.5 105.9A276.8 276.8 0 0 1 544.5 225.2M308.2 118.0A264.6 264.6 0 0 1 564.4 232.0M339.9 130.1A252.4 252.4 0 0 1 584.2 238.9M371.6 142.2A240.2 240.2 0 0 1 604.1 245.7M403.3 154.2A228.0 228.0 0 0 1 624.0 252.5M435.0 166.3A215.8 215.8 0 0 1 643.9 259.3"></path><path class="fronts" d="M204.1 224.7L479.6 347.3M228.5 169.9L504.0 292.5M253.0 115.1L528.4 237.7M277.4 60.3L552.8 182.9"></path><rect class="element" x="125" y="380" width="20" height="16"></rect><rect class="late" x="125" y="402" width="20" height="3.0"></rect><rect class="element" x="155" y="380" width="20" height="16"></rect><rect class="late" x="155" y="402" width="20" height="6.9"></rect><rect class="element" x="185" y="380" width="20" height="16"></rect><rect class="late" x="185" y="402" width="20" height="10.8"></rect><rect class="element" x="215" y="380" width="20" height="16"></rect><rect class="late" x="215" y="402" width="20" height="14.7"></rect><rect class="element" x="245" y="380" width="20" height="16"></rect><rect class="late" x="245" y="402" width="20" height="18.6"></rect><rect class="element" x="275" y="380" width="20" height="16"></rect><rect class="late" x="275" y="402" width="20" height="22.5"></rect><rect class="element" x="305" y="380" width="20" height="16"></rect><rect class="late" x="305" y="402" width="20" height="26.4"></rect><rect class="element" x="335" y="380" width="20" height="16"></rect><rect class="late" x="335" y="402" width="20" height="30.3"></rect><rect class="element" x="365" y="380" width="20" height="16"></rect><rect class="late" x="365" y="402" width="20" height="34.2"></rect><rect class="element" x="395" y="380" width="20" height="16"></rect><rect class="late" x="395" y="402" width="20" height="38.1"></rect><rect class="element" x="425" y="380" width="20" height="16"></rect><rect class="late" x="425" y="402" width="20" height="42.0"></rect><rect class="element" x="455" y="380" width="20" height="16"></rect><rect class="late" x="455" y="402" width="20" height="46.0"></rect></svg>
-      </div>
-    </section>
-
-    <section class="wrap code" id="code">
-      <h2>Code on GitHub</h2>
-      <ul class="repos">
-        <li><a href="https://github.com/miladi75/HDLC"><b>HDLC controller</b><span>A data link controller for sending and receiving framed data, checked by a testbench with 19 assertions.</span><span>SystemVerilog</span></a></li>
-        <li><a href="https://github.com/miladi75/DDS1"><b>RSA in hardware</b><span>RSA encryption and decryption as a hardware design. Term project at NTNU.</span><span>VHDL</span></a></li>
-        <li><a href="https://github.com/miladi75/TFE4580_Tx_Ultrasound_Pulser"><b>Ultrasound pulser</b><span>Beam pattern and absorption models from my specialisation project on beam steering with an FPGA.</span><span>Python</span></a></li>
-        <li><a href="https://github.com/miladi75/Embedded-and-Industrial-Computer-Systems-Design-TTK4155"><b>Embedded systems lab</b><span>Microcontroller drivers for CAN, SPI, external memory, an OLED display and a joystick. NTNU course project.</span><span>C</span></a></li>
-        <li><a href="https://github.com/miladi75/nvim"><b>MiladChad</b><span>My Neovim setup for VHDL: compile and simulate with one key, in ModelSim or Riviera-PRO.</span><span>Lua</span></a></li>
-        <li><a href="https://github.com/miladi75/Sony-WH-1000XM6-Firmware-Downgrade"><b>Sony WH-1000XM6 firmware downgrade</b><span>A guide and scripts for taking the headphones from firmware 3.1.5 back to 3.0.0.</span><span>TypeScript</span></a></li>
-      </ul>
-      <p class="more"><a href="https://github.com/miladi75?tab=repositories">See all repositories</a></p>
-    </section>
-
-    <section class="about" id="about">
-      <div class="wrap">
-        <div>
-          <div class="who">
-            <img src="images/portrait.webp" width="287" height="315" loading="lazy" alt="Milad Hussaini">
-            <h2>About me</h2>
-          </div>
-          <p class="bio">I've worked on both sides of the chip: the logic inside it, and the boards and firmware around it. I started with student teams at NTNU, moved on to sonar hardware, and now design FPGAs for live broadcast video. I have a master's in electronic systems design from NTNU.</p>
-          <div class="links">
-            <a class="button" href="https://www.linkedin.com/in/milad-hussaini-pi73">Connect on LinkedIn</a>
-            <a href="https://github.com/miladi75">GitHub</a>
-          </div>
-        </div>
-        <ul class="jobs">
-          <li><h3>Appear</h3><p>R&amp;D engineer. FPGA design for live video since 2025, and video transport software in C++ before that. 2024 to now.</p></li>
-          <li><h3>Norbit Subsea</h3><p>Project engineer. Circuit boards for sonar, and my thesis on FPGA beamforming. 2022 to 2024.</p></li>
-          <li><h3>Shift Hyperloop</h3><p>Embedded engineer. Circuit boards for 28 sensors, and firmware for safety-critical data. 2021 to 2022.</p></li>
-          <li><h3>Vortex NTNU</h3><p>Battery protection board for an underwater drone. 2019 to 2020.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="apps" id="apps">
-      <div class="wrap">
-        <h2>In my spare time, I make apps</h2>
-        <p>Both are for Android and still in progress. There is no public download yet.</p>
-        <div class="pair">
-          <article class="app psst">
-            <div class="stage">
-          <svg class="letters" viewBox="0 -168 222.8 168" aria-hidden="true">
-          <g class="letter" data-x="34" data-y="-119">
-            <path fill="#083025" transform="translate(0 0) scale(1 1.7)" d="M23.9 -23.1V-10.6Q23.9 -5.4 21.2 -2.7Q18.4 0 13.9 0H13.8Q8.9 0 6.1 -2.7Q3.2 -5.4 3.2 -10.6V-24.7Q3.2 -35.3 6.4 -40.8Q9.6 -46.3 14.5 -48.7L14 -50.6H12.3Q7.7 -50.6 5.1 -53.5Q2.4 -56.5 2.3 -61.6Q2.2 -66.6 5 -69.7Q7.7 -72.8 12.3 -72.8H38.6Q48.7 -72.8 55.1 -66.8Q61.4 -60.7 61.4 -47.7Q61.4 -38.3 58.1 -32.9Q54.8 -27.5 49.4 -25.3Q44 -23.1 37.7 -23.1ZM22.6 -42.4Q22.6 -40.2 23.5 -39.5Q24.3 -38.8 26.5 -38.8H35.8Q40 -38.8 41.9 -40.8Q43.8 -42.7 43.8 -46.3Q43.8 -49.9 41.9 -51.8Q40 -53.7 35.8 -53.7H26.5Q24.3 -53.7 23.5 -53.1Q22.6 -52.5 22.6 -50.2Z"/>
-            <g class="open"><circle fill="#fff7fa" cx="23.18" cy="-119" r="10.4"/><circle class="pupil" fill="#083025" cx="27.75" cy="-118.77" r="5.62"/><circle fill="#fff7fa" cx="44.82" cy="-119" r="10.4"/><circle class="pupil" fill="#083025" cx="49.39" cy="-118.77" r="5.62"/></g>
-            <path class="shut" style="display:none" fill="none" stroke="#fff7fa" stroke-width="3.12" stroke-linecap="round" d="M15.7 -119Q23.18 -110.06 30.67 -119M37.33 -119Q44.82 -110.06 52.3 -119"/>
-          </g>
-          <g class="letter" data-x="90.9" data-y="-86.7">
-            <path fill="#083025" transform="translate(62.9 0) scale(1 1.7)" d="M27.9 1.3Q21 1.3 15.2 -0.1Q9.3 -1.4 5.8 -4.4Q2.3 -7.3 2.3 -12.2Q2.3 -16.5 4.9 -19.3Q7.5 -22.1 11.8 -22.1Q14.5 -22.1 17.2 -21.2Q20 -20.4 23.1 -19.6Q26.2 -18.8 29.8 -18.8Q33 -18.8 34.1 -19.1Q35.2 -19.5 35.2 -20.5Q35.2 -21.7 33.9 -22.1Q32.5 -22.5 29.3 -23.1L22.1 -24.5Q17.6 -25.4 13.4 -26.9Q9.1 -28.3 6.3 -31.2Q3.6 -34.1 3.6 -39.1Q3.6 -45.9 9.7 -49.7Q15.7 -53.5 27.2 -53.5Q33.8 -53.5 39.1 -52.2Q44.3 -50.9 47.4 -48.4Q50.5 -45.8 50.5 -42Q50.6 -37.9 48.3 -35.4Q46 -32.9 42.5 -32.9Q40 -32.9 37.5 -33.5Q34.9 -34.2 31.9 -35Q29 -35.7 25.2 -35.8Q22.5 -36 20.8 -35.5Q19.1 -35 19.1 -33.9Q19.1 -32.7 21.1 -32.2Q23.1 -31.8 27.1 -31.1L34.2 -29.8Q40.7 -28.7 44.6 -27.1Q48.4 -25.4 50.1 -22.5Q51.8 -19.6 51.8 -14.5Q51.8 -9.2 48.8 -5.7Q45.7 -2.1 40.3 -0.4Q34.9 1.3 27.9 1.3Z"/>
-            <g class="open"><circle fill="#fff7fa" cx="80.08" cy="-86.7" r="10.4"/><circle class="pupil" fill="#083025" cx="84.54" cy="-87.74" r="5.62"/><circle fill="#fff7fa" cx="101.72" cy="-86.7" r="10.4"/><circle class="pupil" fill="#083025" cx="106.17" cy="-87.74" r="5.62"/></g>
-            <path class="shut" style="display:none" fill="none" stroke="#fff7fa" stroke-width="3.12" stroke-linecap="round" d="M72.6 -86.7Q80.08 -77.76 87.57 -86.7M94.23 -86.7Q101.72 -77.76 109.2 -86.7"/>
-          </g>
-          <g class="letter" data-x="144.9" data-y="-86.7">
-            <path fill="#083025" transform="translate(116.9 0) scale(1 1.7)" d="M27.9 1.3Q21 1.3 15.2 -0.1Q9.3 -1.4 5.8 -4.4Q2.3 -7.3 2.3 -12.2Q2.3 -16.5 4.9 -19.3Q7.5 -22.1 11.8 -22.1Q14.5 -22.1 17.2 -21.2Q20 -20.4 23.1 -19.6Q26.2 -18.8 29.8 -18.8Q33 -18.8 34.1 -19.1Q35.2 -19.5 35.2 -20.5Q35.2 -21.7 33.9 -22.1Q32.5 -22.5 29.3 -23.1L22.1 -24.5Q17.6 -25.4 13.4 -26.9Q9.1 -28.3 6.3 -31.2Q3.6 -34.1 3.6 -39.1Q3.6 -45.9 9.7 -49.7Q15.7 -53.5 27.2 -53.5Q33.8 -53.5 39.1 -52.2Q44.3 -50.9 47.4 -48.4Q50.5 -45.8 50.5 -42Q50.6 -37.9 48.3 -35.4Q46 -32.9 42.5 -32.9Q40 -32.9 37.5 -33.5Q34.9 -34.2 31.9 -35Q29 -35.7 25.2 -35.8Q22.5 -36 20.8 -35.5Q19.1 -35 19.1 -33.9Q19.1 -32.7 21.1 -32.2Q23.1 -31.8 27.1 -31.1L34.2 -29.8Q40.7 -28.7 44.6 -27.1Q48.4 -25.4 50.1 -22.5Q51.8 -19.6 51.8 -14.5Q51.8 -9.2 48.8 -5.7Q45.7 -2.1 40.3 -0.4Q34.9 1.3 27.9 1.3Z"/>
-            <g class="open"><circle fill="#fff7fa" cx="134.08" cy="-86.7" r="10.4"/><circle class="pupil" fill="#083025" cx="138.19" cy="-88.72" r="5.62"/><circle fill="#fff7fa" cx="155.72" cy="-86.7" r="10.4"/><circle class="pupil" fill="#083025" cx="159.82" cy="-88.72" r="5.62"/></g>
-            <path class="shut" style="display:none" fill="none" stroke="#fff7fa" stroke-width="3.12" stroke-linecap="round" d="M126.6 -86.7Q134.08 -77.76 141.57 -86.7M148.23 -86.7Q155.72 -77.76 163.2 -86.7"/>
-          </g>
-          <g class="letter" data-x="193.9" data-y="-108.8">
-            <path fill="#083025" transform="translate(170.9 0) scale(1 1.7)" d="M31.7 0.3Q26.4 0.3 22.2 -2.1Q17.9 -4.5 15.5 -8.9Q13.1 -13.4 13.1 -19.4V-37L9.4 -36.5Q6.4 -36.1 4.1 -38.6Q1.8 -41.1 1.8 -44.9Q1.8 -48.7 4.1 -51.2Q6.4 -53.6 9.4 -53.2L13.1 -52.7L13 -59.5Q12.9 -63.5 15.3 -65.8Q17.7 -68.2 22.3 -68.2Q26.9 -68.2 29.4 -65.8Q31.9 -63.5 31.7 -59.5L31.5 -52.7L36.8 -53.4Q42.2 -54.2 45 -51.5Q47.8 -48.7 47.8 -44.9Q47.8 -41.1 45.1 -38.4Q42.3 -35.6 37.1 -36.3L31.5 -37V-22.1Q31.5 -20.8 32.4 -19.8Q33.3 -18.7 34.6 -19.1Q36.1 -19.5 37.8 -20.8Q39.4 -22.1 42 -22.1Q45.9 -22.1 48 -19.3Q50.1 -16.5 50.1 -12.4Q50.1 -9.2 47.9 -6.3Q45.6 -3.3 41.5 -1.5Q37.4 0.3 31.7 0.3Z"/>
-            <g class="open"><circle fill="#fff7fa" cx="183.08" cy="-108.8" r="10.4"/><circle class="pupil" fill="#083025" cx="178.56" cy="-108.12" r="5.62"/><circle fill="#fff7fa" cx="204.72" cy="-108.8" r="10.4"/><circle class="pupil" fill="#083025" cx="200.19" cy="-108.12" r="5.62"/></g>
-            <path class="shut" style="display:none" fill="none" stroke="#fff7fa" stroke-width="3.12" stroke-linecap="round" d="M175.6 -108.8Q183.08 -99.86 190.57 -108.8M197.23 -108.8Q204.72 -99.86 212.2 -108.8"/>
-          </g>
-          <g class="hat" transform="translate(193.9 -116.8) rotate(-5) scale(0.62)" pointer-events="none">
-            <path fill="#ff5c39" d="M-22.4 0C-22-20-18-33-9-33-4-33-3-29.4 0-29.4 3-29.4 4-33 9-33 18-33 22-20 22.4 0Z"/>
-            <path fill="#083025" d="M-22.2-13.5H22.2L22.4 0H-22.4Z"/>
-            <path fill="#ff5c39" d="M-41-3.4C-41-8.4-25-5.4 0-5.4S41-8.4 41-3.4C41 3.4 20 5.6 0 5.6S-41 3.4-41-3.4Z"/>
-          </g>
-          </svg>
-            </div>
-            <div class="words">
-              <h3>Psst</h3>
-              <p>A party game for 3 to 20 people and one phone. Everyone knows the secret word except the spy, who has to bluff.</p>
-            </div>
-          </article>
-          <article class="app phoenix">
-            <div class="stage">
-              <img src="images/phoenix-home.webp" width="600" height="1200" loading="lazy" alt="Phoenix home screen with the time, weather, upcoming events and apps">
-              <img src="images/phoenix-block.webp" width="600" height="1200" loading="lazy" alt="Choosing three apps to block for one hour">
-            </div>
-            <div class="words">
-              <h3>Phoenix Launcher</h3>
-              <p>A calm home screen that blocks the apps you lose time to. Once a block starts, you can't pause or cancel it.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="end">
-    <div class="wrap">
-      <span>Milad Hussaini, Oslo</span>
-      <div class="links">
-        <a href="https://github.com/miladi75">GitHub</a>
-        <a href="https://www.linkedin.com/in/milad-hussaini-pi73">LinkedIn</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+<section class="wrap hi">
+  <img src="/images/portrait.webp" width="287" height="315" loading="lazy" alt="Milad Hussaini">
+  <div>
+    <h2>Hi, I'm Milad</h2>
+    <p>I design FPGAs for live video by day. In my spare time I make Android apps and take things apart to see how they work.</p>
+    <p class="hi-links"><a class="button" href="/about/">More about me</a> <a href="/apps/">See my apps</a></p>
+  </div>
+</section>

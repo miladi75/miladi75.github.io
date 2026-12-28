@@ -1,0 +1,19 @@
+---
+layout: default
+figures: true
+---
+<article class="post tone-{{ page.tone }}">
+  <header>
+    {% include topic.html post=page %}
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.description }}</p>
+    <p class="when"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+  </header>
+  <div class="prose">
+{{ content | replace: '<pre', '<pre tabindex="0"' }}
+  </div>
+  <nav class="more" aria-label="More posts">
+    {% if page.next %}<a href="{{ page.next.url }}" class="tone-{{ page.next.tone }}"><span>Newer</span><b>{{ page.next.title }}</b></a>{% endif %}
+    {% if page.previous %}<a href="{{ page.previous.url }}" class="tone-{{ page.previous.tone }}"><span>Older</span><b>{{ page.previous.title }}</b></a>{% endif %}
+  </nav>
+</article>
