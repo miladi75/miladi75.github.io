@@ -1,0 +1,30 @@
+@font-face { font-family: 'Figtree'; src: url('fonts/figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+
+:root { color-scheme: dark; --bg: #15171b; --text: #e8eaed; --soft: #a4abb6; --line: #2b2f37; --link: #8ab8ff; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 46rem; padding: 4.5rem 1.5rem 3rem; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 'Figtree', system-ui, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+
+header { display: flex; align-items: center; gap: 1.75rem; }
+header img { flex: none; width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; object-position: 50% 15%; }
+h1 { font-size: 2rem; line-height: 1.2; font-weight: 700; }
+header p { margin-top: 0.4rem; color: var(--soft); }
+.links { display: flex; gap: 1.4rem; margin-top: 0.75rem; }
+.links a { display: flex; align-items: center; gap: 0.4rem; }
+.links svg { width: 1.3rem; height: 1.3rem; }
+
+section { margin-top: 3.25rem; }
+h2 { padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); font-size: 1.3rem; font-weight: 650; }
+li { padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.0625rem; font-weight: 600; }
+li p { color: var(--soft); }
+footer { margin-top: 3rem; color: var(--soft); font-size: 1rem; }
+
+@media (max-width: 34rem) {
+  body { padding-top: 2.5rem; }
+  header { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+}
